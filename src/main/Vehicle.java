@@ -9,6 +9,14 @@ public abstract class Vehicle implements Llogable{
     protected Rodes[] rodes;
     protected String etiquetaAmbiental;
 
+    public Vehicle(String matricula, String marca, String modelo, int preuBase, Motor motor, Rodes[] rodes) {
+        this.matricula = matricula;
+        this.marca = marca;
+        this.modelo = modelo;
+        this.preuBase = preuBase;
+        this.motor = motor;
+        this.rodes = rodes;
+    }
 
     public getMatricula() {
         return matricula;
@@ -38,33 +46,7 @@ public abstract class Vehicle implements Llogable{
         return etiquetaAmbiental;
     }
 
-    public void setMatricula(String matricula) {
-        this.matricula = matricula;
-    }
-
-    public void setMarca(String marca) {
-        this.marca = marca;
-    }
-
-    public void setModelo(String modelo) {
-        this.modelo = modelo;
-    }
-
-    public void setPreuBase(int preuBase) {
-        this.preuBase = preuBase;
-    }
-
-    public void setMotor(Motor motor) {
-        this.motor = motor;
-    }
-
-    public void setRodes(Rodes[] rodes) {
-        this.rodes = rodes;
-    }
-
-    public void setEtiquetaAmbiental(String etiquetaAmbiental) {
-        this.etiquetaAmbiental = etiquetaAmbiental;
-    }
+    
 
 
 }
