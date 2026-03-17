@@ -3,7 +3,6 @@ package org.JavaCar;
 import java.util.ArrayList;
 
 public abstract class Vehicle implements Llogable{
-    MenuController menu = new MenuController();
     protected String matricula;
     protected String marca;
     protected String model;
