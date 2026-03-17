@@ -19,7 +19,7 @@ public abstract class Vehicle {
     protected int autonomiaMinimaKm;
     protected boolean endollable;
     protected String categoriaElectric;
-    protected boolean pilaCombustible;
+    
     protected int numeroPlaces; //PREGUNTAR ESTO AL TEACHER
     
     //tester constructor
@@ -36,6 +36,7 @@ public abstract class Vehicle {
 
 
     public void calcularEtiqueta() {
+this.etiquetaAmbiental="Sense distintiu ambiental";
 if (this.tipusVehicle == tipusVehicle.cotxe || this.tipusVehicle == tipusVehicle.furgoneta) {
     //etiqueta B
     if (this.combustible=="g" && this.nivellEmisionsEuro == 3) {
@@ -81,8 +82,20 @@ if (this.tipusVehicle == tipusVehicle.cotxe || this.tipusVehicle == tipusVehicle
             this.etiquetaAmbiental="ECO";
     }
     //etiqueta zero
-    if (endollable) {
-        
+    if (this.hibrid == true && this.endollable == true && this.autonomiaMinimaKm >= 40) {
+            this.etiquetaAmbiental="Z";
+        }
+    if (this.categoriaElectric == "BEV") {
+        this.etiquetaAmbiental="Z";
+    }
+    if (this.categoriaElectric == "REEV") {
+        this.etiquetaAmbiental="Z";
+    }
+    if (this.categoriaElectric == "PHEV") {
+        this.etiquetaAmbiental="Z";
+    }
+    if (this.combustible == "Pila") {
+        this.etiquetaAmbiental="Z";
     }
 }
 
@@ -92,9 +105,17 @@ if (this.tipusVehicle == tipusVehicle.moto) {
          this.etiquetaAmbiental="B";   
     }
     if (this.nivellEmisionsEuro == 4 || this.nivellEmisionsEuro == 3) {
-         this.etiquetaAmbiental="B";   
+         this.etiquetaAmbiental="C";   
     }
-
+    if (categoriaElectric == "HEV" || categoriaElectric == "PHEV") {
+        this.etiquetaAmbiental="ECO";  
+    }
+    if (categoriaElectric == "HEV" || categoriaElectric == "PHEV" && autonomiaMinimaKm < 40) {
+        this.etiquetaAmbiental="ECO";  
+    }
+    if (categoriaElectric == "HEV" || categoriaElectric == "PHEV" && autonomiaMinimaKm >= 40) {
+        this.etiquetaAmbiental="Z";  
+    }
 
 }
 
