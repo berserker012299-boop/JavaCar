@@ -1,7 +1,7 @@
 
 package org.JavaCar;
 import java.util.Scanner;
-public class Menucontroller implements Menu{
+public class MenuController implements Menu{
     Scanner ns = new Scanner(System.in);
 @Override
 public void show(String s){
@@ -19,6 +19,7 @@ return ns.nextLine();
 public double getDouble(){
 return ns.nextDouble();
 }
+
 
 
 }

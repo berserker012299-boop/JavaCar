@@ -3,7 +3,7 @@ package org.JavaCar;
 import java.util.ArrayList;
 
 public class GestorLloguers {
-Menucontroller controller = new Menucontroller();
+MenuController controller = new MenuController();
 public int calcularIngresosTotals(Vehicle[] v, int x){
 int ingresos = 0;
 for (int i = 0; i < v.length; i++){
