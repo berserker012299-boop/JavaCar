@@ -1,12 +1,13 @@
+package org.JavaCar;
 
 public class Motor {
 private String Tipus;
 private int Potencia;
 public getTipus() {
-    return Tipus;
+    return this.Tipus;
 }
 public getPotencia() {
-    return Potencia;
+    return this.Potencia;
 }
 public void setTipus(String Tipus) {
     this.Tipus = Tipus;
