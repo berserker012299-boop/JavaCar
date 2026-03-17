@@ -9,6 +9,7 @@ public class Moto extends Vehicle {
     public Moto(String matricula, String marca, String modelo, int preuBase, Motor motor, ArrayList<Roda> rodes, int cilindrada) {
         super(matricula, marca, modelo, preuBase, motor, rodes);
         this.cilindrada = cilindrada;
+        this.tipusVehicle = tipusVehicle.moto;
     }
 
     public int getCilindrada() {

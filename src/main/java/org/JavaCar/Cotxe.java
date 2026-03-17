@@ -4,7 +4,7 @@ package org.JavaCar;
 import java.util.ArrayList;
 
 public class Cotxe extends Vehicle {
-    String tipusVehicle = 1;
+    
     private int nombrePlaces;
 
    
@@ -14,6 +14,7 @@ public class Cotxe extends Vehicle {
             int nombrePlaces) {
         super(matricula, marca, model, preuBase, motor, rodes);
         this.nombrePlaces = nombrePlaces;
+        this.tipusVehicle = tipusVehicle.cotxe;
     }
 
     public int getNombrePlaces() {
