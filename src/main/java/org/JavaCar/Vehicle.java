@@ -5,7 +5,7 @@ import java.util.ArrayList;
 public abstract class Vehicle implements Llogable{
     protected String matricula;
     protected String marca;
-    protected String modelo;
+    protected String model;
     protected int preuBase;
     protected Motor motor;
     protected ArrayList<Roda> rodes;
@@ -20,7 +20,7 @@ public abstract class Vehicle implements Llogable{
     }
 
     public String getModelo() {
-        return modelo;
+        return model;
     }
 
     public int getPreuBase() {
@@ -39,10 +39,10 @@ public abstract class Vehicle implements Llogable{
         return etiquetaAmbiental;
     }
 
-    public Vehicle(String matricula, String marca, String modelo, int preuBase, Motor motor, ArrayList<Roda> rodes) {
+    public Vehicle(String matricula, String marca, String model, int preuBase, Motor motor, ArrayList<Roda> rodes) {
         this.matricula = matricula;
         this.marca = marca;
-        this.modelo = modelo;
+        this.model = model;
         this.preuBase = preuBase;
         this.motor = motor;
         this.rodes = rodes;
