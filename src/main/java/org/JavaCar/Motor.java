@@ -3,6 +3,7 @@ package org.JavaCar;
 public class Motor {
     private String tipus;
     private int potencia;
+    String tipusVehicle = "moto";
 
     public Motor(String tipus, int potencia) {
         this.tipus = tipus;
