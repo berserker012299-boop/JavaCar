@@ -13,13 +13,14 @@ public abstract class Vehicle {
     // atributos etiqueta
     protected String etiquetaAmbiental;
     protected TipusV tipusVehicle;
-    protected int nivell;
+    protected String combustible;
     protected int nivellEmisionsEuro;
     protected boolean hibrid;
     protected int autonomiaMinimaKm;
     protected boolean endollable;
-    protected boolean electric;
+    protected String categoriaElectric;
     protected boolean pilaCombustible;
+    protected int numeroPlaces; //PREGUNTAR ESTO AL TEACHER
     
     //tester constructor
     public Vehicle(String matricula, String marca, String model, int preuBase, Motor motor, ArrayList<Roda> rodes) {
@@ -31,28 +32,71 @@ public abstract class Vehicle {
             this.rodes = rodes;
         }
         //constructor de verdad
-        public Vehicle(String matricula, String marca, String model, int preuBase, Motor motor, ArrayList<Roda> rodes,
-                String etiquetaAmbiental, TipusV tipusVehicle, int nivell, int nivellEmisionsEuro, boolean hibrid,
-                int autonomiaMinimaKm, boolean endollable, boolean electric, boolean pilaCombustible) {
-            this.matricula = matricula;
-            this.marca = marca;
-            this.model = model;
-            this.preuBase = preuBase;
-            this.motor = motor;
-            this.rodes = rodes;
-            this.etiquetaAmbiental = etiquetaAmbiental;
-            this.tipusVehicle = tipusVehicle;
-            this.nivell = nivell;
-            this.nivellEmisionsEuro = nivellEmisionsEuro;
-            this.hibrid = hibrid;
-            this.autonomiaMinimaKm = autonomiaMinimaKm;
-            this.endollable = endollable;
-            this.electric = electric;
-            this.pilaCombustible = pilaCombustible;
+        
+
+
+    public void calcularEtiqueta() {
+if (this.tipusVehicle == tipusVehicle.cotxe || this.tipusVehicle == tipusVehicle.furgoneta) {
+    //etiqueta B
+    if (this.combustible=="g" && this.nivellEmisionsEuro == 3) {
+        this.etiquetaAmbiental="B";
+    }
+    if (this.combustible=="d" && this.nivellEmisionsEuro >= 4 && this.nivellEmisionsEuro <= 5) {
+        this.etiquetaAmbiental="B";
+    }
+    if (this.numeroPlaces > 8) {
+        if (this.nivellEmisionsEuro == 4 || this.nivellEmisionsEuro == 5) {
+            this.etiquetaAmbiental="B";   
+        }
+    }
+    //etiqueta C
+    if (this.combustible=="g" && this.nivellEmisionsEuro >= 4 && this.nivellEmisionsEuro <=6 ) {
+        this.etiquetaAmbiental="C";
+    }
+     if (this.combustible=="d" && this.nivellEmisionsEuro == 6) {
+        this.etiquetaAmbiental="C";
+    }
+    if (this.numeroPlaces > 8) {
+        if (this.nivellEmisionsEuro == 6) {
+            this.etiquetaAmbiental="C";   
+        }
+    }
+    //etiqueta ECO
+    if (this.etiquetaAmbiental == "C") {
+        if (this.hibrid == true && this.endollable == true && this.autonomiaMinimaKm < 40) {
+            this.etiquetaAmbiental="ECO";
+        }
+          if (this.hibrid == true && this.endollable == false) {
+            this.etiquetaAmbiental="ECO";
         }
         
-    public void calcularEtiqueta() {
+    }
+    if (this.combustible == "GN") {
+            this.etiquetaAmbiental="ECO";
+    }
+    if (this.combustible == "GNC") {
+            this.etiquetaAmbiental="ECO";
+    }
+    if (this.combustible == "GLP") {
+            this.etiquetaAmbiental="ECO";
+    }
+    //etiqueta zero
+    if (endollable) {
+        
+    }
+}
 
+
+if (this.tipusVehicle == tipusVehicle.moto) {
+    if (this.nivellEmisionsEuro == 2) {
+         this.etiquetaAmbiental="B";   
+    }
+    if (this.nivellEmisionsEuro == 4 || this.nivellEmisionsEuro == 3) {
+         this.etiquetaAmbiental="B";   
+    }
+
+
+}
 
 
     }
