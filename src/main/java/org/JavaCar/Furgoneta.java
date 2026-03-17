@@ -14,7 +14,7 @@ public class Furgoneta extends Vehicle{
         this.capacitatCarga = capacitatCarga;
     }
 
-    public int calclarPreu(int dies) {
+    public int calcularPreu(int dies) {
         return preuBase * dies;
     }
 }
