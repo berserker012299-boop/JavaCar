@@ -1,10 +1,13 @@
 
 package org.JavaCar;
+
+import java.util.ArrayList;
+
 public class Cotxe extends Vehicle {
 
     private int nombrePlaces;
 
-    public Cotxe(String matricula, String marca, String modelo, int preuBase, Motor motor, Rodes[] rodes, int nombrePlaces) {
+    public Cotxe(String matricula, String marca, String modelo, int preuBase, Motor motor, ArrayList<Roda> rodes, int nombrePlaces) {
         super(matricula, marca, modelo, preuBase, motor, rodes);
         this.nombrePlaces = nombrePlaces;
     }

@@ -5,18 +5,19 @@ import static org.junit.Assert.*;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
+import java.util.ArrayList;
 
 
 public class VehicleTest {
     
     @Test
     public void testCreacioVehicleSenseMotorIRodes() {
-        Vehicle vehicle = new Cotxe("5678DEF", "Ford", "Focus", 28, 5, null, null);
+        Vehicle vehicle = new Cotxe("5678DEF", "Ford", "Focus", 28, null, null, 5);
 
         assertEquals("5678DEF", vehicle.getMatricula());
         assertEquals("Ford", vehicle.getMarca());
-        assertEquals("Focus", vehicle.getModel());
-        assertEquals(28, vehicle.getPreuBase(), 0.01);
+        assertEquals("Focus", vehicle.getModelo());
+        assertEquals(28, vehicle.getPreuBase());
         assertNull(vehicle.getMotor());
         assertNull(vehicle.getRodes());
     }
@@ -24,15 +25,19 @@ public class VehicleTest {
     @Test
     public void testCreacioVehicleAmbMotorIRodes() {
         Motor motor = new Motor("Gasolina", 120);
-        Roda[] rodes = {new Roda("Michelin", 17), new Roda("Michelin", 17), new Roda("Michelin", 17), new Roda("Michelin", 17)};
-        Vehicle vehicle = new Cotxe("1234ABC", "Toyota", "Corolla", 30, 5, motor, rodes);
+        ArrayList<Roda> rodes = new ArrayList<>();
+        rodes.add(new Roda("Michelin", 17));
+        rodes.add(new Roda("Michelin", 17));
+        rodes.add(new Roda("Michelin", 17));
+        rodes.add(new Roda("Michelin", 17));
+        Vehicle vehicle = new Cotxe("1234ABC", "Toyota", "Corolla", 30, motor, rodes, 5);
 
         assertEquals("1234ABC", vehicle.getMatricula());
         assertEquals("Toyota", vehicle.getMarca());
-        assertEquals("Corolla", vehicle.getModel());
-        assertEquals(30, vehicle.getPreuBase(), 0.01);
+        assertEquals("Corolla", vehicle.getModelo());
+        assertEquals(30, vehicle.getPreuBase());
         assertEquals(motor, vehicle.getMotor());
-        assertArrayEquals(rodes, vehicle.getRodes());
+        assertEquals(rodes, vehicle.getRodes());
     }
 
     @Test
