@@ -2,8 +2,8 @@ package org.JavaCar;
 
 import java.util.ArrayList;
 
-public class GestorLloguers {
-MenuController controller = new MenuController();
+public static class GestorLloguers {
+Controller menu = new Controller();
 public int calcularIngresosTotals(Vehicle[] v, int x){
 int ingresos = 0;
 for (int i = 0; i < v.length; i++){
