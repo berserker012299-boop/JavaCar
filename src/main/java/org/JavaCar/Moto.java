@@ -15,7 +15,7 @@ public class Moto extends Vehicle {
     public int getCilindrada() {
         return cilindrada;
     }
-
+    @Override
     public int calcularPreu(int dies) {
         return preuBase * dies;
     }

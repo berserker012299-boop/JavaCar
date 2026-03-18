@@ -2,7 +2,7 @@ package org.JavaCar;
 
 import java.util.ArrayList;
 
-public abstract class Vehicle {
+public abstract class Vehicle implements Llogable{
     // atributos tester
     protected String matricula;
     protected String marca;
@@ -121,7 +121,9 @@ if (this.tipusVehicle == tipusVehicle.moto) {
 
 
     }
-
+     public int calcularPreu(int dies) {
+        return preuBase * dies;
+    }
     public String getMatricula() {
         return matricula;
     }

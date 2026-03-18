@@ -7,6 +7,9 @@ public class MenuController implements Menu{
 public void show(String s){
 System.out.println(s);
 }
+public void showint(int x){
+System.out.println(x);
+}
 @Override
 public int getInteger(){
 return ns.nextInt();

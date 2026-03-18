@@ -24,7 +24,7 @@ public class Cotxe extends Vehicle {
     public void setNombrePlaces(int nombrePlaces) {
         this.nombrePlaces = nombrePlaces;
     }
-
+    @Override
     public int calcularPreu(int dies) {
         return preuBase * dies;
     }
