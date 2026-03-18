@@ -5,17 +5,32 @@ import java.util.ArrayList;
 
 public class Cotxe extends Vehicle {
     
-    private int nombrePlaces;
+    private Integer nombrePlaces;
 
    
     
-
-    public Cotxe(String matricula, String marca, String model, int preuBase, Motor motor, ArrayList<Roda> rodes,
-            int nombrePlaces) {
-        super(matricula, marca, model, preuBase, motor, rodes);
-        this.nombrePlaces = nombrePlaces;
-        this.tipusVehicle = tipusVehicle.cotxe;
-    }
+    public Cotxe(String matricula, String marca, String model, int preuBase, int motor, ArrayList<Roda> rodes,
+        Integer nombrePlaces) {
+            super(matricula, marca, model, preuBase, motor, rodes);
+            this.nombrePlaces = nombrePlaces;
+            this.tipusVehicle = tipusVehicle.cotxe;
+        }
+        public Cotxe(String matricula, String marca, String model, int preuBase, int motor, ArrayList<Roda> rodes) {
+            super(matricula, marca, model, preuBase, motor, rodes);
+            this.tipusVehicle = tipusVehicle.cotxe;
+        }
+        public Cotxe(String matricula, String marca, String model, int preuBase) {
+            super(matricula, marca, model, preuBase);
+            this.tipusVehicle = tipusVehicle.cotxe;
+        }
+        
+        
+        public Cotxe(String matricula, String marca, String model, int preuBase, Motor motor, ArrayList<Roda> rodes,
+                Integer nombrePlaces) {
+            super(matricula, marca, model, preuBase, motor, rodes);
+            this.nombrePlaces = nombrePlaces;
+            this.tipusVehicle = tipusVehicle.cotxe;
+        }
 
     public int getNombrePlaces() {
         return nombrePlaces;

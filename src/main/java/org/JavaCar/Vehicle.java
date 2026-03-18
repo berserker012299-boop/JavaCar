@@ -2,13 +2,16 @@ package org.JavaCar;
 
 import java.util.ArrayList;
 
-public abstract class Vehicle implements Llogable{
+public abstract class Vehicle implements Llogable {
+    Controller menu = new Controller();
     // atributos tester
     protected String matricula;
     protected String marca;
     protected String model;
     protected int preuBase;
     protected Motor motor;
+    protected Integer motorint;
+    protected Integer rodaint;
     protected ArrayList<Roda> rodes;
     // atributos etiqueta
     protected String etiquetaAmbiental;
@@ -16,114 +19,148 @@ public abstract class Vehicle implements Llogable{
     protected String combustible;
     protected int nivellEmisionsEuro;
     protected boolean hibrid;
+    protected boolean electric;
     protected int autonomiaMinimaKm;
     protected boolean endollable;
     protected String categoriaElectric;
-    
-    protected int numeroPlaces; //PREGUNTAR ESTO AL TEACHER
-    
-    //tester constructor
-    public Vehicle(String matricula, String marca, String model, int preuBase, Motor motor, ArrayList<Roda> rodes) {
-        this.matricula = matricula;
-            this.marca = marca;
-            this.model = model;
-            this.preuBase = preuBase;
-            this.motor = motor;
-            this.rodes = rodes;
-        }
-        //constructor de verdad
-        
 
+    protected int numeroPlaces;
+
+    // tester constructor
+    public Vehicle(String matricula, String marca, String model, int preuBase, 
+        Motor motor, ArrayList<Roda> rodes) {
+        this.matricula = matricula;
+        this.marca = marca;
+        this.model = model;
+        this.preuBase = preuBase;
+        this.motor = motor;
+        this.rodes = rodes;
+    }
+    public Vehicle(String matricula, String marca, String model, int preuBase, 
+        int motor, ArrayList<Roda> rodes) {
+        this.matricula = matricula;
+        this.marca = marca;
+        this.model = model;
+        this.preuBase = preuBase;
+        this.motorint = motor;
+        this.rodes = rodes;
+    }
+    public Vehicle(String matricula, String marca, String model, int preuBase
+    ) {
+        this.matricula = matricula;
+        this.marca = marca;
+        this.model = model;
+        this.preuBase = preuBase;
+   
+    }
+    // constructor de verdad
 
     public void calcularEtiqueta() {
-this.etiquetaAmbiental="Sense distintiu ambiental";
-if (this.tipusVehicle == tipusVehicle.cotxe || this.tipusVehicle == tipusVehicle.furgoneta) {
-    //etiqueta B
-    if (this.combustible=="g" && this.nivellEmisionsEuro == 3) {
-        this.etiquetaAmbiental="B";
-    }
-    if (this.combustible=="d" && this.nivellEmisionsEuro >= 4 && this.nivellEmisionsEuro <= 5) {
-        this.etiquetaAmbiental="B";
-    }
-    if (this.numeroPlaces > 8) {
-        if (this.nivellEmisionsEuro == 4 || this.nivellEmisionsEuro == 5) {
-            this.etiquetaAmbiental="B";   
-        }
-    }
-    //etiqueta C
-    if (this.combustible=="g" && this.nivellEmisionsEuro >= 4 && this.nivellEmisionsEuro <=6 ) {
-        this.etiquetaAmbiental="C";
-    }
-     if (this.combustible=="d" && this.nivellEmisionsEuro == 6) {
-        this.etiquetaAmbiental="C";
-    }
-    if (this.numeroPlaces > 8) {
-        if (this.nivellEmisionsEuro == 6) {
-            this.etiquetaAmbiental="C";   
-        }
-    }
-    //etiqueta ECO
-    if (this.etiquetaAmbiental == "C") {
-        if (this.hibrid == true && this.endollable == true && this.autonomiaMinimaKm < 40) {
-            this.etiquetaAmbiental="ECO";
-        }
-          if (this.hibrid == true && this.endollable == false) {
-            this.etiquetaAmbiental="ECO";
-        }
-        
-    }
-    if (this.combustible == "GN") {
-            this.etiquetaAmbiental="ECO";
-    }
-    if (this.combustible == "GNC") {
-            this.etiquetaAmbiental="ECO";
-    }
-    if (this.combustible == "GLP") {
-            this.etiquetaAmbiental="ECO";
-    }
-    //etiqueta zero
-    if (this.hibrid == true && this.endollable == true && this.autonomiaMinimaKm >= 40) {
-            this.etiquetaAmbiental="Z";
-        }
-    if (this.categoriaElectric == "BEV") {
-        this.etiquetaAmbiental="Z";
-    }
-    if (this.categoriaElectric == "REEV") {
-        this.etiquetaAmbiental="Z";
-    }
-    if (this.categoriaElectric == "PHEV") {
-        this.etiquetaAmbiental="Z";
-    }
-    if (this.combustible == "Pila") {
-        this.etiquetaAmbiental="Z";
-    }
-}
+        this.etiquetaAmbiental = "Sense distintiu ambiental";
+        if (this.tipusVehicle == tipusVehicle.cotxe || this.tipusVehicle == tipusVehicle.furgoneta) {
+            // etiqueta B
+            if (this.combustible == "g" && this.nivellEmisionsEuro == 3) {
+                this.etiquetaAmbiental = "B";
+            }
+            if (this.combustible == "d" && this.nivellEmisionsEuro >= 4 && this.nivellEmisionsEuro <= 5) {
+                this.etiquetaAmbiental = "B";
+            }
+            if (this.numeroPlaces > 8) {
+                if (this.nivellEmisionsEuro == 4 || this.nivellEmisionsEuro == 5) {
+                    this.etiquetaAmbiental = "B";
+                }
+            }
+            // etiqueta C
+            if (this.combustible == "g" && this.nivellEmisionsEuro >= 4 && this.nivellEmisionsEuro <= 6) {
+                this.etiquetaAmbiental = "C";
+            }
+            if (this.combustible == "d" && this.nivellEmisionsEuro == 6) {
+                this.etiquetaAmbiental = "C";
+            }
+            if (this.numeroPlaces > 8) {
+                if (this.nivellEmisionsEuro == 6) {
+                    this.etiquetaAmbiental = "C";
+                }
+            }
+            // etiqueta ECO
+            if (this.etiquetaAmbiental == "C") {
+                if (this.hibrid == true && this.endollable == true && this.autonomiaMinimaKm < 40) {
+                    this.etiquetaAmbiental = "ECO";
+                }
+                if (this.hibrid == true && this.endollable == false) {
+                    this.etiquetaAmbiental = "ECO";
+                }
 
+            }
+            if (this.combustible == "GN") {
+                this.etiquetaAmbiental = "ECO";
+            }
+            if (this.combustible == "GNC") {
+                this.etiquetaAmbiental = "ECO";
+            }
+            if (this.combustible == "GLP") {
+                this.etiquetaAmbiental = "ECO";
+            }
+            // etiqueta zero
+            if (this.hibrid == true && this.endollable == true && this.autonomiaMinimaKm >= 40) {
+                this.etiquetaAmbiental = "Z";
+            }
+            if (this.categoriaElectric == "BEV") {
+                this.etiquetaAmbiental = "Z";
+            }
+            if (this.categoriaElectric == "REEV") {
+                this.etiquetaAmbiental = "Z";
+            }
+            if (this.categoriaElectric == "PHEV") {
+                this.etiquetaAmbiental = "Z";
+            }
+            if (this.combustible == "Pila") {
+                this.etiquetaAmbiental = "Z";
+            }
+        }
 
-if (this.tipusVehicle == tipusVehicle.moto) {
-    if (this.nivellEmisionsEuro == 2) {
-         this.etiquetaAmbiental="B";   
-    }
-    if (this.nivellEmisionsEuro == 4 || this.nivellEmisionsEuro == 3) {
-         this.etiquetaAmbiental="C";   
-    }
-    if (categoriaElectric == "HEV" || categoriaElectric == "PHEV") {
-        this.etiquetaAmbiental="ECO";  
-    }
-    if (categoriaElectric == "HEV" || categoriaElectric == "PHEV" && autonomiaMinimaKm < 40) {
-        this.etiquetaAmbiental="ECO";  
-    }
-    if (categoriaElectric == "HEV" || categoriaElectric == "PHEV" && autonomiaMinimaKm >= 40) {
-        this.etiquetaAmbiental="Z";  
-    }
+        if (this.tipusVehicle == tipusVehicle.moto) {
+            if (this.nivellEmisionsEuro == 2) {
+                this.etiquetaAmbiental = "B";
+            }
+            if (this.nivellEmisionsEuro == 4 || this.nivellEmisionsEuro == 3) {
+                this.etiquetaAmbiental = "C";
+            }
+            if (categoriaElectric == "HEV" || categoriaElectric == "PHEV") {
+                this.etiquetaAmbiental = "ECO";
+            }
+            if (categoriaElectric == "HEV" || categoriaElectric == "PHEV" && autonomiaMinimaKm < 40) {
+                this.etiquetaAmbiental = "ECO";
+            }
+            if (categoriaElectric == "HEV" || categoriaElectric == "PHEV" && autonomiaMinimaKm >= 40) {
+                this.etiquetaAmbiental = "Z";
+            }
 
-}
-
+        }
 
     }
-     public int calcularPreu(int dies) {
+
+    public void showstats() {
+        menu.menu.show(this.model);
+        menu.menu.show(this.marca);
+        menu.menu.showint(this.preuBase);
+        menu.menu.show(motor.getTipus());
+        menu.menu.showint(motor.getPotencia());
+        for (int i = 0; i < rodes.size(); i++) {
+            menu.menu.showint(rodes.get(i).getDiametre());
+            menu.menu.show(rodes.get(i).getMarca());
+        }
+        menu.menu.show(this.etiquetaAmbiental);
+        if (electric == true) {
+            menu.menu.show(this.model);
+        }
+
+    }
+
+    public int calcularPreu(int dies) {
         return preuBase * dies;
     }
+
     public String getMatricula() {
         return matricula;
     }

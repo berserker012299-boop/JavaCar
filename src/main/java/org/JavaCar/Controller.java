@@ -19,7 +19,7 @@ public class Controller {
         select = menu.getInteger();
         switch (select) {
             case 1:
-                
+                GestorLloguers.calcularIngresosTotals();
                 break;
             case 2:
                 
