@@ -7,7 +7,7 @@ public class Moto extends Vehicle {
     private int cilindrada;
 
     public Moto(String matricula, String marca, String model, int preuBase, int motor, ArrayList<Roda> rodes,
-        Integer nombrePlaces) {
+        int nombrePlaces) {
             super(matricula, marca, model, preuBase, motor, rodes);
             this.cilindrada = nombrePlaces;
             this.tipusVehicle = tipusVehicle.furgoneta;
@@ -24,6 +24,12 @@ public class Moto extends Vehicle {
         
         public Moto(String matricula, String marca, String model, int preuBase, Motor motor, ArrayList<Roda> rodes) {
             super(matricula, marca, model, preuBase, motor, rodes);
+            
+            this.tipusVehicle = tipusVehicle.cotxe;
+        }
+        public Moto(String matricula, String marca, String model, int preuBase, int motor, Motor motor2, Roda[] rodes
+               ) {
+            super(matricula, marca, model, preuBase, motor, motor2, rodes);
             
             this.tipusVehicle = tipusVehicle.cotxe;
         }

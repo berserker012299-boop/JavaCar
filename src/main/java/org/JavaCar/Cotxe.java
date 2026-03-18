@@ -10,7 +10,7 @@ public class Cotxe extends Vehicle {
    
     
     public Cotxe(String matricula, String marca, String model, int preuBase, int motor, ArrayList<Roda> rodes,
-        Integer nombrePlaces) {
+        int nombrePlaces) {
             super(matricula, marca, model, preuBase, motor, rodes);
             this.nombrePlaces = nombrePlaces;
             this.tipusVehicle = tipusVehicle.cotxe;
@@ -29,6 +29,12 @@ public class Cotxe extends Vehicle {
                 Integer nombrePlaces) {
             super(matricula, marca, model, preuBase, motor, rodes);
             this.nombrePlaces = nombrePlaces;
+            this.tipusVehicle = tipusVehicle.cotxe;
+        }
+        public Cotxe(String matricula, String marca, String model, int preuBase, int motor, Motor motor2, Roda[] rodes
+               ) {
+            super(matricula, marca, model, preuBase, motor, motor2, rodes);
+            
             this.tipusVehicle = tipusVehicle.cotxe;
         }
 

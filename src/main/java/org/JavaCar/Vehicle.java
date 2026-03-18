@@ -13,6 +13,7 @@ public abstract class Vehicle implements Llogable {
     protected Integer motorint;
     protected Integer rodaint;
     protected ArrayList<Roda> rodes;
+    protected Roda[] rodarray;
     // atributos etiqueta
     protected String etiquetaAmbiental;
     protected TipusV tipusVehicle;
@@ -52,6 +53,16 @@ public abstract class Vehicle implements Llogable {
         this.model = model;
         this.preuBase = preuBase;
    
+    }
+    public Vehicle(String matricula, String marca, String model, int preuBase, 
+        int motor, Motor motor2, Roda[] rodes) {
+        this.matricula = matricula;
+        this.marca = marca;
+        this.model = model;
+        this.preuBase = preuBase;
+        this.motorint = motor;
+        this.motor = motor2;
+        this.rodarray = rodes;
     }
     // constructor de verdad
 
