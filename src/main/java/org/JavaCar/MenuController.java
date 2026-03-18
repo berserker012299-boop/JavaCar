@@ -27,7 +27,7 @@ return ns.nextDouble();
 }
 public String getTipus(TipusV t){
     if (t == TipusV.cotxe) {
-        return "Cotxe";
+        return "Turismo";
     }
     if (t == TipusV.moto) {
         return "Moto";

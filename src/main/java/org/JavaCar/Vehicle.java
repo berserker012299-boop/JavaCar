@@ -28,9 +28,11 @@ public abstract class Vehicle implements Llogable {
     protected int numeroPlaces;
 
     // tester constructor
-    public Vehicle(){}
-    public Vehicle(String matricula, String marca, String model, int preuBase, 
-        Motor motor, ArrayList<Roda> rodes) {
+    public Vehicle() {
+    }
+
+    public Vehicle(String matricula, String marca, String model, int preuBase,
+            Motor motor, ArrayList<Roda> rodes) {
         this.matricula = matricula;
         this.marca = marca;
         this.model = model;
@@ -39,8 +41,8 @@ public abstract class Vehicle implements Llogable {
         this.rodes = rodes;
     }
 
-    public Vehicle(String matricula, String marca, String model, int preuBase, 
-        int motor, ArrayList<Roda> rodes) {
+    public Vehicle(String matricula, String marca, String model, int preuBase,
+            int motor, ArrayList<Roda> rodes) {
         this.matricula = matricula;
         this.marca = marca;
         this.model = model;
@@ -48,16 +50,17 @@ public abstract class Vehicle implements Llogable {
         this.motorint = motor;
         this.rodes = rodes;
     }
-    public Vehicle(String matricula, String marca, String model, int preuBase
-    ) {
+
+    public Vehicle(String matricula, String marca, String model, int preuBase) {
         this.matricula = matricula;
         this.marca = marca;
         this.model = model;
         this.preuBase = preuBase;
-   
+
     }
-    public Vehicle(String matricula, String marca, String model, int preuBase, 
-        int motor, Motor motor2, Roda[] rodes) {
+
+    public Vehicle(String matricula, String marca, String model, int preuBase,
+            int motor, Motor motor2, Roda[] rodes) {
         this.matricula = matricula;
         this.marca = marca;
         this.model = model;
@@ -172,6 +175,58 @@ public abstract class Vehicle implements Llogable {
 
     public int calcularPreu(int dies) {
         return preuBase * dies;
+    }
+
+    public Controller getMenu() {
+        return menu;
+    }
+
+    public Integer getMotorint() {
+        return motorint;
+    }
+
+    public Integer getRodaint() {
+        return rodaint;
+    }
+
+    public Roda[] getRodarray() {
+        return rodarray;
+    }
+
+    public TipusV getTipusVehicle() {
+        return tipusVehicle;
+    }
+
+    public String getCombustible() {
+        return combustible;
+    }
+
+    public int getNivellEmisionsEuro() {
+        return nivellEmisionsEuro;
+    }
+
+    public boolean isHibrid() {
+        return hibrid;
+    }
+
+    public boolean isElectric() {
+        return electric;
+    }
+
+    public int getAutonomiaMinimaKm() {
+        return autonomiaMinimaKm;
+    }
+
+    public boolean isEndollable() {
+        return endollable;
+    }
+
+    public String getCategoriaElectric() {
+        return categoriaElectric;
+    }
+
+    public int getNumeroPlaces() {
+        return numeroPlaces;
     }
 
     public String getMatricula() {
