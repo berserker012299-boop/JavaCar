@@ -8,7 +8,10 @@ public class Cotxe extends Vehicle {
     private Integer nombrePlaces;
 
    
-    
+    public Cotxe(){
+        nombrePlaces = 0;
+    };
+
     public Cotxe(String matricula, String marca, String model, int preuBase, int motor, ArrayList<Roda> rodes,
         int nombrePlaces) {
             super(matricula, marca, model, preuBase, motor, rodes);

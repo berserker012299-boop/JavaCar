@@ -7,6 +7,9 @@ public class MenuController implements Menu{
 public void show(String s){
 System.out.println(s);
 }
+public void showil(String s){//igual que anteror pero lo muestra en la misma linea
+System.out.print(s);
+}
 public void showint(int x){
 System.out.println(x);
 }
@@ -21,6 +24,20 @@ return ns.nextLine();
 @Override
 public double getDouble(){
 return ns.nextDouble();
+}
+public String getTipus(TipusV t){
+    if (t == TipusV.cotxe) {
+        return "Cotxe";
+    }
+    if (t == TipusV.moto) {
+        return "Moto";
+    }
+    if (t == TipusV.furgoneta) {
+        return "Furgoneta";
+    }
+    else {
+        return "UNKNOWN";
+    }
 }
 
 

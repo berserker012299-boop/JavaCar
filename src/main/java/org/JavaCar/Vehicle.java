@@ -28,6 +28,7 @@ public abstract class Vehicle implements Llogable {
     protected int numeroPlaces;
 
     // tester constructor
+    public Vehicle(){}
     public Vehicle(String matricula, String marca, String model, int preuBase, 
         Motor motor, ArrayList<Roda> rodes) {
         this.matricula = matricula;
@@ -37,6 +38,7 @@ public abstract class Vehicle implements Llogable {
         this.motor = motor;
         this.rodes = rodes;
     }
+
     public Vehicle(String matricula, String marca, String model, int preuBase, 
         int motor, ArrayList<Roda> rodes) {
         this.matricula = matricula;
