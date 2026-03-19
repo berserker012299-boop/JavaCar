@@ -6,4 +6,5 @@ public int getInteger();
 public String getString();
 public double getDouble();
 public boolean getBoolean();
+public void showTypes();
 }

@@ -33,7 +33,10 @@ public class Controller {
                             menu.show("Introduce el precio base de el vehiculo deseado");
                             int preuBase = menu.getInteger();
                             menu.show("Introduce el tipo de motor de el vehiculo deseado");
-                            String motor = menu.getString();
+                            String tipusm = menu.getString();
+                            menu.show("Introduce la potencia de motor de el vehiculo deseado");
+                            int potenciam = menu.getInteger();
+                            Motor motor = new Motor(tipusm, potenciam);
                             menu.show("Introduce el numero de ruedas de el vehiculo deseado");
                             int numRodes = menu.getInteger();
                             ArrayList<Roda> rodes = new ArrayList<Roda>();
@@ -45,24 +48,70 @@ public class Controller {
                                 Roda roda = new Roda(tipusRoda, diametre);
                                 rodes.add(roda);
                             }
-                            menu.show("Introduce el tipo de vehiculo");
-                            String tipusV = menu.getString();
-                            menu.show("Introduce la letra de la etiqueta ambiental");
-                            String etiquetaAmbiental = menu.getString();
-                            menu.show("Introduce el combustible del vehiculo");
-                            String combustible = menu.getString();
-                            menu.show("Introduce el nivel de emisiones euro del vehiculo");
-                            int nivellEmisionsEuro = menu.getInteger();
-                            menu.show("Introduce si el vehiculo es hibrido (true/false)");
-                            boolean hibrid = menu.getBoolean();
-                            menu.show("Introduce si el vehiculo es electrico (true/false)");
-                            boolean electric = menu.getBoolean();
+
+                            menu.show("Introduce el tipo de combustible de tu vehiculo");
+                            menu.show("1. Combustibles fosiles");
+                            menu.show("2. Electrico");
+                            menu.show("3. Hibrido");
+                            int d = menu.getInteger();
+                            boolean electric = false;
+                            boolean hibrid = false;
+                            boolean endollable = false;
+                            String combustible = "";
+                            int nivellEmisionsEuro = 0;
+                            String categoriaElectric = "";
+                            switch (d) {
+                                case 1:
+                                    menu.show("Introduce el tipo de combustible del vehiculo");
+                                    combustible = menu.getString();
+                                    menu.show("Introduce el nivel de emisiones euro del vehiculo");
+                                    nivellEmisionsEuro = menu.getInteger();
+                                    break;
+                                case 2:
+                                    electric = true;
+                                    menu.show("Introduce la categoria electrica del vehiculo");
+                                    categoriaElectric = menu.getString();
+                                    break;
+                                case 3:
+                                    menu.show("Introduce si el vehiculo es endollable (true/false)");
+                                    endollable = menu.getBoolean();
+                                    menu.show("Introduce el tipo de combustible del vehiculo");
+                                    combustible = menu.getString();
+                                    menu.show("Introduce el nivel de emisiones euro del vehiculo");
+                                    nivellEmisionsEuro = menu.getInteger();
+                                    electric = true;
+                                    menu.show("Introduce la categoria electrica del vehiculo");
+                                    categoriaElectric = menu.getString();
+                                    break;
+
+                                default:
+                                    break;
+                            }
+
                             menu.show("Introduce la autonomia minima en km del vehiculo");
                             int autonomiaMinimaKm = menu.getInteger();
-                            menu.show("Introduce si el vehiculo es endollable (true/false)");
-                            boolean endollable = menu.getBoolean();
-                            menu.show("Introduce la categoria electrica del vehiculo");
-                            String categoriaElectric = menu.getString();
+                            menu.show("Introduce el numero de placas de el vehiculo deseado");
+                            int numeroPlaces = menu.getInteger();
+                            menu.show("Es tu vehiculo...");
+                            menu.showTypes();
+                            x = menu.getInteger();
+
+                            switch (x) {
+                                case 1:
+                                    Cotxe cotxe = new Cotxe(matricula, marca, model, preuBase, motor, rodes, combustible, nivellEmisionsEuro, hibrid, electric, autonomiaMinimaKm, endollable, categoriaElectric, numeroPlaces);
+                                    v.add(cotxe);
+                                    break;
+                                case 2:
+                                    Moto moto = new Moto(matricula, marca, model, preuBase, motor, rodes, combustible, nivellEmisionsEuro, hibrid, electric, autonomiaMinimaKm, endollable, categoriaElectric, numeroPlaces);
+                                    v.add(moto);
+                                    break;
+                                case 3:
+                                    Furgoneta furgoneta = new Furgoneta(matricula, marca, model, preuBase, motor, rodes, combustible, nivellEmisionsEuro, hibrid, electric, autonomiaMinimaKm, endollable, categoriaElectric, numeroPlaces);
+                                    v.add(furgoneta);
+                                    break;
+                                default:
+                                    break;
+                            }
                             break;
                         case 2:
                             menu.show("Introduce la matricula de el vehiculo deseado");
@@ -96,12 +145,9 @@ public class Controller {
                                     break;
                                 case 4:
                                     menu.show("Introduce el tipo de vehiculo");
-                                    menu.show("Tipos actualmente disponibles");
-                                    menu.show("-Turismo");
-                                    menu.show("-Moto");
-                                    menu.show("-Furgoneta");
-                                    m = menu.getString();
-                                    GestorLloguers.mostrarPerTipusV(v, m);
+                                    menu.showTypes();
+                                    x = menu.getInteger();
+                                    GestorLloguers.mostrarPerTipusV(v, x);
                                     break;
                                 case 5:
                                     menu.show("Introduce el numero de plazas");

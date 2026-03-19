@@ -89,11 +89,10 @@ public class GestorLloguers {
             }
         }
     }
-    public static void mostrarPerTipusV(ArrayList<Vehicle> v, String x) {
+    public static void mostrarPerTipusV(ArrayList<Vehicle> v, int x) {
         Controller menu = new Controller();
-        ArrayList filtro = new ArrayList<Vehicle>();
         for (int i = 0; i < v.size(); i++) {
-            String preuv = menu.menu.getTipus(v.get(i).getTipusVehicle());
+            int preuv = menu.menu.getTipus(v.get(i).getTipusVehicle());
             if (preuv == x) {
                 v.get(i).showstats();
             }

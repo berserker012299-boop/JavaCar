@@ -27,6 +27,27 @@ public abstract class Vehicle implements Llogable {
 
     protected int numeroPlaces;
 
+    public Vehicle(String matricula, String marca, String model, int preuBase, Motor motor, 
+             ArrayList<Roda> rodes,
+            String combustible, int nivellEmisionsEuro, boolean hibrid, boolean electric, int autonomiaMinimaKm,
+            boolean endollable, String categoriaElectric, int numeroPlaces) {
+        this.matricula = matricula;
+        this.marca = marca;
+        this.model = model;
+        this.preuBase = preuBase;
+        this.motor = motor;
+        this.rodes = rodes;
+        this.combustible = combustible;
+        this.nivellEmisionsEuro = nivellEmisionsEuro;
+        this.hibrid = hibrid;
+        this.electric = electric;
+        this.autonomiaMinimaKm = autonomiaMinimaKm;
+        this.endollable = endollable;
+        this.categoriaElectric = categoriaElectric;
+        this.numeroPlaces = numeroPlaces;
+        this.calcularEtiqueta();
+    }
+
     // tester constructor
     public Vehicle() {
     }
@@ -153,7 +174,7 @@ public abstract class Vehicle implements Llogable {
         }
 
     }
-
+    
     public void showstats() {
         menu.menu.show(this.model);
         menu.menu.show(this.marca);

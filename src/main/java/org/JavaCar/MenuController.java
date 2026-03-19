@@ -29,19 +29,27 @@ return ns.nextLine();
 public double getDouble(){
 return ns.nextDouble();
 }
-public String getTipus(TipusV t){
+public int getTipus(TipusV t){
+
     if (t == TipusV.cotxe) {
-        return "Turismo";
+        return 1;
     }
     if (t == TipusV.moto) {
-        return "Moto";
+        return 2;
     }
     if (t == TipusV.furgoneta) {
-        return "Furgoneta";
+        return 3;
     }
     else {
-        return "UNKNOWN";
+        System.out.println("Porfavor introduce un valor valido");
+        return 0;
     }
+}
+public void showTypes(){
+    System.out.println("Tipos actualmente disponibles");
+    System.out.println("1. Turismo");
+    System.out.println("2. Moto");
+    System.out.println("3. Furgoneta"); 
 }
 
 

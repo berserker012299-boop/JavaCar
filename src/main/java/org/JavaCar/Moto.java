@@ -5,7 +5,26 @@ import java.util.ArrayList;
 
 public class Moto extends Vehicle {
     private int cilindrada;
-
+    public Moto(String matricula, String marca, String model, int preuBase, Motor motor, 
+             ArrayList<Roda> rodes,
+            String combustible, int nivellEmisionsEuro, boolean hibrid, boolean electric, int autonomiaMinimaKm,
+            boolean endollable, String categoriaElectric, int numeroPlaces) {
+        this.matricula = matricula;
+        this.marca = marca;
+        this.model = model;
+        this.preuBase = preuBase;
+        this.motor = motor;
+        this.rodes = rodes;
+        this.combustible = combustible;
+        this.nivellEmisionsEuro = nivellEmisionsEuro;
+        this.hibrid = hibrid;
+        this.electric = electric;
+        this.autonomiaMinimaKm = autonomiaMinimaKm;
+        this.endollable = endollable;
+        this.categoriaElectric = categoriaElectric;
+        this.numeroPlaces = numeroPlaces;
+        this.calcularEtiqueta();
+    }
     public Moto(String matricula, String marca, String model, Integer preuBase,Integer nombrePlaces, Integer motor, ArrayList<Roda> rodes
         ) {
             super(matricula, marca, model, preuBase, motor, rodes);
