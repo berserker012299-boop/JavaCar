@@ -24,7 +24,45 @@ public class Controller {
                     select = menu.getInteger();
                     switch (select) {
                         case 1:
-
+                            menu.show("Introduce la matricula de el vehiculo deseado");
+                            String matricula = menu.getString();
+                            menu.show("Introduce la marca de el vehiculo deseado");
+                            String marca = menu.getString();
+                            menu.show("Introduce el modelo de el vehiculo deseado");
+                            String model = menu.getString();
+                            menu.show("Introduce el precio base de el vehiculo deseado");
+                            int preuBase = menu.getInteger();
+                            menu.show("Introduce el tipo de motor de el vehiculo deseado");
+                            String motor = menu.getString();
+                            menu.show("Introduce el numero de ruedas de el vehiculo deseado");
+                            int numRodes = menu.getInteger();
+                            ArrayList<Roda> rodes = new ArrayList<Roda>();
+                            for (int i = 0; i < numRodes; i++) {
+                                menu.show("Introduce el tipo de rueda " + (i + 1));
+                                String tipusRoda = menu.getString();
+                                menu.show("Introduce el diametro de la rueda " + (i + 1));
+                                int diametre = menu.getInteger();
+                                Roda roda = new Roda(tipusRoda, diametre);
+                                rodes.add(roda);
+                            }
+                            menu.show("Introduce el tipo de vehiculo");
+                            String tipusV = menu.getString();
+                            menu.show("Introduce la letra de la etiqueta ambiental");
+                            String etiquetaAmbiental = menu.getString();
+                            menu.show("Introduce el combustible del vehiculo");
+                            String combustible = menu.getString();
+                            menu.show("Introduce el nivel de emisiones euro del vehiculo");
+                            int nivellEmisionsEuro = menu.getInteger();
+                            menu.show("Introduce si el vehiculo es hibrido (true/false)");
+                            boolean hibrid = menu.getBoolean();
+                            menu.show("Introduce si el vehiculo es electrico (true/false)");
+                            boolean electric = menu.getBoolean();
+                            menu.show("Introduce la autonomia minima en km del vehiculo");
+                            int autonomiaMinimaKm = menu.getInteger();
+                            menu.show("Introduce si el vehiculo es endollable (true/false)");
+                            boolean endollable = menu.getBoolean();
+                            menu.show("Introduce la categoria electrica del vehiculo");
+                            String categoriaElectric = menu.getString();
                             break;
                         case 2:
                             menu.show("Introduce la matricula de el vehiculo deseado");

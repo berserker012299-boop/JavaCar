@@ -18,6 +18,10 @@ public int getInteger(){
 return ns.nextInt();
 }
 @Override
+public boolean getBoolean(){
+return ns.nextBoolean();
+}
+@Override
 public String getString(){
 return ns.nextLine();
 }
