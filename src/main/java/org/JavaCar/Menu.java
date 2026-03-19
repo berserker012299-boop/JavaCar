@@ -5,4 +5,5 @@ public void showint(int x);
 public int getInteger();
 public String getString();
 public double getDouble();
+public boolean getBoolean();
 }

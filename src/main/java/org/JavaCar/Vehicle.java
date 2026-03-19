@@ -59,13 +59,11 @@ public abstract class Vehicle implements Llogable {
 
     }
 
-    public Vehicle(String matricula, String marca, String model, int preuBase,
-            int motor, Motor motor2, Roda[] rodes) {
+    public Vehicle(String matricula, String marca, String model, int preuBase, Motor motor2, Roda[] rodes) {
         this.matricula = matricula;
         this.marca = marca;
         this.model = model;
         this.preuBase = preuBase;
-        this.motorint = motor;
         this.motor = motor2;
         this.rodarray = rodes;
     }

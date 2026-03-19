@@ -12,32 +12,28 @@ public class Cotxe extends Vehicle {
         nombrePlaces = 0;
     };
 
-    public Cotxe(String matricula, String marca, String model, int preuBase, int motor, ArrayList<Roda> rodes,
-        int nombrePlaces) {
+    public Cotxe(String matricula, String marca, String model, Integer preuBase,Integer nombrePlaces, Integer motor, ArrayList<Roda> rodes
+        ) {
             super(matricula, marca, model, preuBase, motor, rodes);
             this.nombrePlaces = nombrePlaces;
             this.tipusVehicle = tipusVehicle.cotxe;
         }
-        public Cotxe(String matricula, String marca, String model, int preuBase, int motor, ArrayList<Roda> rodes) {
-            super(matricula, marca, model, preuBase, motor, rodes);
-            this.tipusVehicle = tipusVehicle.cotxe;
-        }
-        public Cotxe(String matricula, String marca, String model, int preuBase) {
-            super(matricula, marca, model, preuBase);
-            this.tipusVehicle = tipusVehicle.cotxe;
-        }
-        
-        
-        public Cotxe(String matricula, String marca, String model, int preuBase, Motor motor, ArrayList<Roda> rodes,
-                Integer nombrePlaces) {
+        public Cotxe(String matricula, String marca, String model, Integer preuBase, Integer motor, ArrayList<Roda> rodes
+        ,Integer nombrePlaces) {
             super(matricula, marca, model, preuBase, motor, rodes);
             this.nombrePlaces = nombrePlaces;
             this.tipusVehicle = tipusVehicle.cotxe;
         }
-        public Cotxe(String matricula, String marca, String model, int preuBase, int motor, Motor motor2, Roda[] rodes
+        public Cotxe(String matricula, String marca, String model, int preuBase, Motor motor, ArrayList<Roda> rodes
+        ,int nombrePlaces) {
+            super(matricula, marca, model, preuBase, motor, rodes);
+            this.nombrePlaces = nombrePlaces;
+            this.tipusVehicle = tipusVehicle.cotxe;
+        }
+        public Cotxe(String matricula, String marca, String model, int preuBase, int nombrePlaces, Motor motor2, Roda[] rodes
                ) {
-            super(matricula, marca, model, preuBase, motor, motor2, rodes);
-            
+            super(matricula, marca, model, preuBase, motor2, rodes);
+            this.nombrePlaces= nombrePlaces;
             this.tipusVehicle = tipusVehicle.cotxe;
         }
 
