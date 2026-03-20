@@ -18,7 +18,13 @@ System.out.println(x);
 }
 @Override
 public int getInteger(){
-return ns.nextInt();
+try {
+    return ns.nextInt();
+}
+catch(Exception e) {
+  System.out.println("Error, Porfavor introduce un valor numerico");
+  return 0;
+}
 }
 @Override
 public boolean getBoolean(){
@@ -31,7 +37,13 @@ return a;
 }
 @Override
 public double getDouble(){
-return ns.nextDouble();
+try {
+    return ns.nextDouble();
+}
+catch(Exception e) {
+  System.out.println("Error, Porfavor introduce un valor numerico");
+  return 0;
+}
 }
 public int getTipus(TipusV t){
 
