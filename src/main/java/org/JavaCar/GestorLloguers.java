@@ -20,8 +20,8 @@ public class GestorLloguers {
     public static double calcularIngressosTotals(List<Vehicle> v, int x) {
         double ingresos = 0;
         for (int i = 0; i < v.size(); i++) {
-            double preuv = v.get(i).getPreuBase();
-            double ivehicle = x * preuv;
+           
+            double ivehicle = v.get(i).calcularPreu(x);
             ingresos = ingresos + ivehicle;
         }
         return ingresos;
@@ -30,8 +30,7 @@ public class GestorLloguers {
     public static double calcularIngressosTotals(ArrayList<Vehicle> v, int x) {
         double ingresos = 0;
         for (int i = 0; i < v.size(); i++) {
-            double preuv = v.get(i).getPreuBase();
-            double ivehicle = x * preuv;
+            double ivehicle = v.get(i).calcularPreu(x);
             ingresos = ingresos + ivehicle;
         }
         return ingresos;

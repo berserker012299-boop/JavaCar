@@ -202,7 +202,7 @@ public abstract class Vehicle implements Llogable {
         return rodaint;
     }
 
-    public Roda[] getRodarray() {
+    public Roda[] getRodes() {
         return rodarray;
     }
 
@@ -266,7 +266,7 @@ public abstract class Vehicle implements Llogable {
         return motor;
     }
 
-    public ArrayList<Roda> getRodes() {
+    public ArrayList<Roda> getRoda() {
         return rodes;
     }
 
