@@ -57,6 +57,13 @@ public class Moto extends Vehicle {
     }
     @Override
     public int calcularPreu(int dies) {
-        return preuBase * dies;
+        if (this.cilindrada > 500) {
+            int total = (preuBase * dies)+5;
+            return total;
+        }
+        else{
+return preuBase * dies;
+        }
+        
     }
 }

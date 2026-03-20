@@ -177,9 +177,9 @@ public abstract class Vehicle implements Llogable {
     public void showstats() {
         menu.menu.show("Modelo:");
         menu.menu.show(this.model);
-        menu.menu.show("Modelo:");
+        menu.menu.show("Marca:");
         menu.menu.show(this.marca);
-        menu.menu.show("Modelo:");
+        menu.menu.show("Precio X Dia:");
         menu.menu.showint(this.preuBase);
         menu.menu.show("Tipo de motor");
         menu.menu.show(motor.getTipus());
@@ -187,7 +187,7 @@ public abstract class Vehicle implements Llogable {
         menu.menu.showint(motor.getPotencia());
         menu.menu.show("Ruedas");
         for (int i = 0; i < rodes.size(); i++) {
-            menu.menu.show("Roda ");menu.menu.showint(i+1);
+            menu.menu.show("Rueda ");menu.menu.showint(i+1);
             menu.menu.show("Diametro");
             menu.menu.showint(rodes.get(i).getDiametre());
             menu.menu.show("Marca");

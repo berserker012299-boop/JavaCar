@@ -15,7 +15,14 @@ System.out.println(x);
 }
 @Override
 public int getInteger(){
-return ns.nextInt();
+int a = ns.nextInt();
+if (ns.hasNextInt(a)) {
+    return a;
+}
+else{
+    System.out.println("introduce un valor valido porfavor");
+    return 0;
+}
 }
 @Override
 public boolean getBoolean(){
