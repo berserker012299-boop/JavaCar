@@ -115,7 +115,7 @@ public class GestorLloguers {
     public static ArrayList borrarPerMatricula(ArrayList<Vehicle> v, String x) {
         
         for (int i = 0; i < v.size(); i++) {
-            if (v.get(i).getMatricula() == x) {
+            if (v.get(i).getMatricula().equals(x) ) {
                v.remove(i);
             }
         }

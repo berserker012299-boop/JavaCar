@@ -60,7 +60,7 @@ public class Moto extends Vehicle {
     @Override
     public double calcularPreu(double dies) {
         if (this.cilindrada > 500) {
-            return (preuBase * dies) + (5*dies);
+            return (preuBase * dies) + (5*dies) ;
         } else {
             return preuBase * dies;
         }
