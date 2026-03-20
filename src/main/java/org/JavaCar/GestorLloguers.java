@@ -82,7 +82,7 @@ public class GestorLloguers {
         ArrayList filtro = new ArrayList<Vehicle>();
         for (int i = 0; i < v.size(); i++) {
             String preuv = v.get(i).getEtiquetaAmbiental();
-            if (preuv == x) {
+            if (preuv.equals(x)) {
                 v.get(i).showstats();
                 
             }
