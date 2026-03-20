@@ -17,21 +17,21 @@ public class GestorLloguers {
      * return ingresos;
      * }
      */
-    public static int calcularIngressosTotals(List<Vehicle> v, int x) {
-        int ingresos = 0;
+    public static double calcularIngressosTotals(List<Vehicle> v, int x) {
+        double ingresos = 0;
         for (int i = 0; i < v.size(); i++) {
-            int preuv = v.get(i).getPreuBase();
-            int ivehicle = x * preuv;
+            double preuv = v.get(i).getPreuBase();
+            double ivehicle = x * preuv;
             ingresos = ingresos + ivehicle;
         }
         return ingresos;
     }
 
-    public static int calcularIngressosTotals(ArrayList<Vehicle> v, int x) {
-        int ingresos = 0;
+    public static double calcularIngressosTotals(ArrayList<Vehicle> v, int x) {
+        double ingresos = 0;
         for (int i = 0; i < v.size(); i++) {
-            int preuv = v.get(i).getPreuBase();
-            int ivehicle = x * preuv;
+            double preuv = v.get(i).getPreuBase();
+            double ivehicle = x * preuv;
             ingresos = ingresos + ivehicle;
         }
         return ingresos;
@@ -40,7 +40,7 @@ public class GestorLloguers {
     public ArrayList filtrarPerPreu(Vehicle[] v, int x) {
         ArrayList filtro = new ArrayList<Vehicle>();
         for (int i = 0; i < v.length; i++) {
-            int preuv = v[i].getPreuBase();
+            double preuv = v[i].getPreuBase();
             if (preuv <= x) {
                 filtro.add(v[i]);
             }
@@ -51,7 +51,7 @@ public class GestorLloguers {
     public List filtrarPerPreu(List<Vehicle> v, int x) {
         List filtro = new ArrayList<Vehicle>();
         for (int i = 0; i < v.size(); i++) {
-            int preuv = v.get(i).getPreuBase();
+            double preuv = v.get(i).getPreuBase();
             if (preuv <= x) {
                 filtro.add(v.get(i));
             }
@@ -61,7 +61,7 @@ public class GestorLloguers {
     public static void mostrarPerPreu(ArrayList<Vehicle> v, int x) {
         ArrayList filtro = new ArrayList<Vehicle>();
         for (int i = 0; i < v.size(); i++) {
-            int preuv = v.get(i).getPreuBase();
+            double preuv = v.get(i).getPreuBase();
             if (preuv <= x) {
                 v.get(i).showstats();
                 filtro.add(v.get(i));

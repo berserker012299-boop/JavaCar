@@ -177,7 +177,7 @@ public class Controller {
                             menu.show("Introduce la cantidad de dias que sera alquilado");
                             int d = menu.getInteger();
                             Vehicle l = GestorLloguers.filtrarPerMatricula(v, m);
-                            menu.showint(l.calcularPreu(d));
+                            menu.showd(l.calcularPreu(d));
                             break;
                         case 2:
                             menu.show(

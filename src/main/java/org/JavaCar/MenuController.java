@@ -13,6 +13,9 @@ System.out.print(s);
 public void showint(int x){
 System.out.println(x);
 }
+public void showd(double x){
+System.out.println(x);
+}
 @Override
 public int getInteger(){
 int a = ns.nextInt();

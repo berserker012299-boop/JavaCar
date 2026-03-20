@@ -2,12 +2,15 @@ package org.JavaCar;
 
 import java.util.ArrayList;
 
-public class Furgoneta extends Vehicle{
+public class Furgoneta extends Vehicle {
+
     private int capacitatCarga;
-        public Furgoneta(String matricula, String marca, String model, int preuBase, Motor motor, 
-             ArrayList<Roda> rodes,
-            String combustible, int nivellEmisionsEuro, boolean hibrid, boolean electric, int autonomiaMinimaKm,
-            boolean endollable, String categoriaElectric, int numeroPlaces) {
+
+    public Furgoneta(String matricula, String marca, String model, double preuBase, Motor motor, 
+                     ArrayList<Roda> rodes,
+                     String combustible, int nivellEmisionsEuro, boolean hibrid, boolean electric, int autonomiaMinimaKm,
+                     boolean endollable, String categoriaElectric, int numeroPlaces) {
+
         this.matricula = matricula;
         this.marca = marca;
         this.model = model;
@@ -22,33 +25,33 @@ public class Furgoneta extends Vehicle{
         this.endollable = endollable;
         this.categoriaElectric = categoriaElectric;
         this.numeroPlaces = numeroPlaces;
-        this.tipusVehicle = tipusVehicle.furgoneta;
+        this.tipusVehicle = TipusV.furgoneta;
         this.calcularEtiqueta();
     }
-         public Furgoneta(String matricula, String marca, String model, Integer preuBase,Integer nombrePlaces, Integer motor, ArrayList<Roda> rodes
-        ) {
-            super(matricula, marca, model, preuBase, motor, rodes);
-            this.capacitatCarga = nombrePlaces;
-            this.tipusVehicle = tipusVehicle.furgoneta;
-        }
-        public Furgoneta(String matricula, String marca, String model, Integer preuBase, Integer motor, ArrayList<Roda> rodes
-        ,Integer nombrePlaces) {
-            super(matricula, marca, model, preuBase, motor, rodes);
-            this.capacitatCarga = nombrePlaces;
-            this.tipusVehicle = tipusVehicle.furgoneta;
-        }
-        public Furgoneta(String matricula, String marca, String model, int preuBase, Motor motor, ArrayList<Roda> rodes
-        ,int nombrePlaces) {
-            super(matricula, marca, model, preuBase, motor, rodes);
-            this.capacitatCarga = nombrePlaces;
-            this.tipusVehicle = tipusVehicle.furgoneta;
-        }
-        public Furgoneta(String matricula, String marca, String model, int preuBase, int nombrePlaces, Motor motor2, Roda[] rodes
-               ) {
-            super(matricula, marca, model, preuBase, motor2, rodes);
-            this.capacitatCarga= nombrePlaces;
-            this.tipusVehicle = tipusVehicle.furgoneta;
-        }
+
+    public Furgoneta(String matricula, String marca, String model, double preuBase, Integer nombrePlaces, Integer motor, ArrayList<Roda> rodes) {
+        super(matricula, marca, model, preuBase, motor, rodes);
+        this.capacitatCarga = nombrePlaces;
+        this.tipusVehicle = TipusV.furgoneta;
+    }
+
+    public Furgoneta(String matricula, String marca, String model, double preuBase, Integer motor, ArrayList<Roda> rodes, Integer nombrePlaces) {
+        super(matricula, marca, model, preuBase, motor, rodes);
+        this.capacitatCarga = nombrePlaces;
+        this.tipusVehicle = TipusV.furgoneta;
+    }
+
+    public Furgoneta(String matricula, String marca, String model, double preuBase, Motor motor, ArrayList<Roda> rodes, int nombrePlaces) {
+        super(matricula, marca, model, preuBase, motor, rodes);
+        this.capacitatCarga = nombrePlaces;
+        this.tipusVehicle = TipusV.furgoneta;
+    }
+
+    public Furgoneta(String matricula, String marca, String model, double preuBase, int nombrePlaces, Motor motor2, Roda[] rodes) {
+        super(matricula, marca, model, preuBase, motor2, rodes);
+        this.capacitatCarga = nombrePlaces;
+        this.tipusVehicle = TipusV.furgoneta;
+    }
 
     public int getCapacitatCarga() {
         return capacitatCarga;
@@ -57,14 +60,13 @@ public class Furgoneta extends Vehicle{
     public void setCapacitatCarga(int capacitatCarga) {
         this.capacitatCarga = capacitatCarga;
     }
+
     @Override
-    public int calcularPreu(int dies) {
+    public double calcularPreu(double dies) {
         if (this.capacitatCarga > 1000) {
-         int total = (preuBase * dies)+10;
-        return total;
-        }
-        else{
-return preuBase * dies;
+            return (preuBase * dies) + 10;
+        } else {
+            return preuBase * dies;
         }
     }
 }

@@ -4,16 +4,18 @@ import java.util.ArrayList;
 
 public abstract class Vehicle implements Llogable {
     Controller menu = new Controller();
+
     // atributos tester
     protected String matricula;
     protected String marca;
     protected String model;
-    protected int preuBase;
+    protected double preuBase;
     protected Motor motor;
     protected Integer motorint;
     protected Integer rodaint;
     protected ArrayList<Roda> rodes;
     protected Roda[] rodarray;
+
     // atributos etiqueta
     protected String etiquetaAmbiental;
     protected TipusV tipusVehicle;
@@ -27,10 +29,10 @@ public abstract class Vehicle implements Llogable {
 
     protected int numeroPlaces;
 
-    public Vehicle(String matricula, String marca, String model, int preuBase, Motor motor, 
-             ArrayList<Roda> rodes,
-            String combustible, int nivellEmisionsEuro, boolean hibrid, boolean electric, int autonomiaMinimaKm,
-            boolean endollable, String categoriaElectric, int numeroPlaces) {
+    public Vehicle(String matricula, String marca, String model, double preuBase, Motor motor,
+                   ArrayList<Roda> rodes,
+                   String combustible, int nivellEmisionsEuro, boolean hibrid, boolean electric, int autonomiaMinimaKm,
+                   boolean endollable, String categoriaElectric, int numeroPlaces) {
         this.matricula = matricula;
         this.marca = marca;
         this.model = model;
@@ -51,8 +53,8 @@ public abstract class Vehicle implements Llogable {
     public Vehicle() {
     }
 
-    public Vehicle(String matricula, String marca, String model, int preuBase,
-            Motor motor, ArrayList<Roda> rodes) {
+    public Vehicle(String matricula, String marca, String model, double preuBase,
+                   Motor motor, ArrayList<Roda> rodes) {
         this.matricula = matricula;
         this.marca = marca;
         this.model = model;
@@ -61,8 +63,8 @@ public abstract class Vehicle implements Llogable {
         this.rodes = rodes;
     }
 
-    public Vehicle(String matricula, String marca, String model, int preuBase,
-            int motor, ArrayList<Roda> rodes) {
+    public Vehicle(String matricula, String marca, String model, double preuBase,
+                   int motor, ArrayList<Roda> rodes) {
         this.matricula = matricula;
         this.marca = marca;
         this.model = model;
@@ -71,15 +73,14 @@ public abstract class Vehicle implements Llogable {
         this.rodes = rodes;
     }
 
-    public Vehicle(String matricula, String marca, String model, int preuBase) {
+    public Vehicle(String matricula, String marca, String model, double preuBase) {
         this.matricula = matricula;
         this.marca = marca;
         this.model = model;
         this.preuBase = preuBase;
-
     }
 
-    public Vehicle(String matricula, String marca, String model, int preuBase, Motor motor2, Roda[] rodes) {
+    public Vehicle(String matricula, String marca, String model, double preuBase, Motor motor2, Roda[] rodes) {
         this.matricula = matricula;
         this.marca = marca;
         this.model = model;
@@ -87,12 +88,13 @@ public abstract class Vehicle implements Llogable {
         this.motor = motor2;
         this.rodarray = rodes;
     }
-    // constructor de verdad
 
+    // cálculo etiqueta
     public void calcularEtiqueta() {
         this.etiquetaAmbiental = "Sense distintiu ambiental";
-        if (this.tipusVehicle == tipusVehicle.cotxe || this.tipusVehicle == tipusVehicle.furgoneta) {
-            // etiqueta B
+
+        if (this.tipusVehicle == TipusV.cotxe || this.tipusVehicle == TipusV.furgoneta) {
+
             if (this.combustible == "g" && this.nivellEmisionsEuro == 3) {
                 this.etiquetaAmbiental = "B";
             }
@@ -104,7 +106,7 @@ public abstract class Vehicle implements Llogable {
                     this.etiquetaAmbiental = "B";
                 }
             }
-            // etiqueta C
+
             if (this.combustible == "g" && this.nivellEmisionsEuro >= 4 && this.nivellEmisionsEuro <= 6) {
                 this.etiquetaAmbiental = "C";
             }
@@ -116,7 +118,7 @@ public abstract class Vehicle implements Llogable {
                     this.etiquetaAmbiental = "C";
                 }
             }
-            // etiqueta ECO
+
             if (this.etiquetaAmbiental == "C") {
                 if (this.hibrid == true && this.endollable == true && this.autonomiaMinimaKm < 40) {
                     this.etiquetaAmbiental = "ECO";
@@ -124,28 +126,16 @@ public abstract class Vehicle implements Llogable {
                 if (this.hibrid == true && this.endollable == false) {
                     this.etiquetaAmbiental = "ECO";
                 }
+            }
 
-            }
-            if (this.combustible == "GN") {
+            if (this.combustible == "GN" || this.combustible == "GNC" || this.combustible == "GLP") {
                 this.etiquetaAmbiental = "ECO";
             }
-            if (this.combustible == "GNC") {
-                this.etiquetaAmbiental = "ECO";
-            }
-            if (this.combustible == "GLP") {
-                this.etiquetaAmbiental = "ECO";
-            }
-            // etiqueta zero
+
             if (this.hibrid == true && this.endollable == true && this.autonomiaMinimaKm >= 40) {
                 this.etiquetaAmbiental = "Z";
             }
-            if (this.categoriaElectric == "BEV") {
-                this.etiquetaAmbiental = "Z";
-            }
-            if (this.categoriaElectric == "REEV") {
-                this.etiquetaAmbiental = "Z";
-            }
-            if (this.categoriaElectric == "PHEV") {
+            if (this.categoriaElectric == "BEV" || this.categoriaElectric == "REEV" || this.categoriaElectric == "PHEV") {
                 this.etiquetaAmbiental = "Z";
             }
             if (this.combustible == "Pila") {
@@ -153,7 +143,7 @@ public abstract class Vehicle implements Llogable {
             }
         }
 
-        if (this.tipusVehicle == tipusVehicle.moto) {
+        if (this.tipusVehicle == TipusV.moto) {
             if (this.nivellEmisionsEuro == 2) {
                 this.etiquetaAmbiental = "B";
             }
@@ -163,42 +153,40 @@ public abstract class Vehicle implements Llogable {
             if (categoriaElectric == "HEV" || categoriaElectric == "PHEV") {
                 this.etiquetaAmbiental = "ECO";
             }
-            if (categoriaElectric == "HEV" || categoriaElectric == "PHEV" && autonomiaMinimaKm < 40) {
-                this.etiquetaAmbiental = "ECO";
-            }
-            if (categoriaElectric == "HEV" || categoriaElectric == "PHEV" && autonomiaMinimaKm >= 40) {
+            if ((categoriaElectric == "HEV" || categoriaElectric == "PHEV") && autonomiaMinimaKm >= 40) {
                 this.etiquetaAmbiental = "Z";
             }
-
         }
-
     }
-    
+
     public void showstats() {
         menu.menu.show("Modelo:");
         menu.menu.show(this.model);
         menu.menu.show("Marca:");
         menu.menu.show(this.marca);
         menu.menu.show("Precio X Dia:");
-        menu.menu.showint(this.preuBase);
+        menu.menu.show(String.valueOf(this.preuBase));
+
         menu.menu.show("Tipo de motor");
         menu.menu.show(motor.getTipus());
         menu.menu.show("Tipo de potencia");
         menu.menu.showint(motor.getPotencia());
+
         menu.menu.show("Ruedas");
         for (int i = 0; i < rodes.size(); i++) {
-            menu.menu.show("Rueda ");menu.menu.showint(i+1);
+            menu.menu.show("Rueda ");
+            menu.menu.showint(i + 1);
             menu.menu.show("Diametro");
             menu.menu.showint(rodes.get(i).getDiametre());
             menu.menu.show("Marca");
             menu.menu.show(rodes.get(i).getMarca());
         }
+
         menu.menu.show("Etiqueta Ambiental:");
         menu.menu.show(this.etiquetaAmbiental);
-
     }
 
-    public int calcularPreu(int dies) {
+    public double calcularPreu(double dies) {
         return preuBase * dies;
     }
 
@@ -270,7 +258,7 @@ public abstract class Vehicle implements Llogable {
         return model;
     }
 
-    public int getPreuBase() {
+    public double getPreuBase() {
         return preuBase;
     }
 
@@ -285,5 +273,4 @@ public abstract class Vehicle implements Llogable {
     public String getEtiquetaAmbiental() {
         return etiquetaAmbiental;
     }
-
 }
