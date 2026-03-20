@@ -64,7 +64,7 @@ public class Furgoneta extends Vehicle {
     @Override
     public double calcularPreu(double dies) {
         if (this.capacitatCarga > 1000) {
-            return (preuBase * dies) + 10;
+            return (preuBase * dies) + (10 * dies);
         } else {
             return preuBase * dies;
         }
