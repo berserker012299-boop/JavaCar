@@ -95,10 +95,10 @@ public abstract class Vehicle implements Llogable {
 
         if (this.tipusVehicle == TipusV.cotxe || this.tipusVehicle == TipusV.furgoneta) {
 
-            if (this.combustible == "g" && this.nivellEmisionsEuro == 3) {
+            if (this.combustible.equals("g") && this.nivellEmisionsEuro == 3) {
                 this.etiquetaAmbiental = "B";
             }
-            if (this.combustible == "d" && this.nivellEmisionsEuro >= 4 && this.nivellEmisionsEuro <= 5) {
+            if (this.combustible.equals("d") && this.nivellEmisionsEuro >= 4 && this.nivellEmisionsEuro <= 5) {
                 this.etiquetaAmbiental = "B";
             }
             if (this.numeroPlaces > 8) {
@@ -107,10 +107,10 @@ public abstract class Vehicle implements Llogable {
                 }
             }
 
-            if (this.combustible == "g" && this.nivellEmisionsEuro >= 4 && this.nivellEmisionsEuro <= 6) {
+            if (this.combustible.equals("g") && this.nivellEmisionsEuro >= 4 && this.nivellEmisionsEuro <= 6) {
                 this.etiquetaAmbiental = "C";
             }
-            if (this.combustible == "d" && this.nivellEmisionsEuro == 6) {
+            if (this.combustible.equals("d") && this.nivellEmisionsEuro == 6) {
                 this.etiquetaAmbiental = "C";
             }
             if (this.numeroPlaces > 8) {
@@ -119,7 +119,7 @@ public abstract class Vehicle implements Llogable {
                 }
             }
 
-            if (this.etiquetaAmbiental == "C") {
+            if (this.etiquetaAmbiental.equals("C")) {
                 if (this.hibrid == true && this.endollable == true && this.autonomiaMinimaKm < 40) {
                     this.etiquetaAmbiental = "ECO";
                 }
@@ -128,17 +128,17 @@ public abstract class Vehicle implements Llogable {
                 }
             }
 
-            if (this.combustible == "GN" || this.combustible == "GNC" || this.combustible == "GLP") {
+            if (this.combustible.equals("GN")|| this.combustible.equals("GNC") || this.combustible.equals("GLP")) {
                 this.etiquetaAmbiental = "ECO";
             }
 
             if (this.hibrid == true && this.endollable == true && this.autonomiaMinimaKm >= 40) {
                 this.etiquetaAmbiental = "Z";
             }
-            if (this.categoriaElectric == "BEV" || this.categoriaElectric == "REEV" || this.categoriaElectric == "PHEV") {
+            if (this.categoriaElectric.equals("BEV") || this.categoriaElectric.equals("REEV") || this.categoriaElectric.equals("PHEV")) {
                 this.etiquetaAmbiental = "Z";
             }
-            if (this.combustible == "Pila") {
+            if (this.combustible.equals("pila")) {
                 this.etiquetaAmbiental = "Z";
             }
         }
@@ -150,10 +150,10 @@ public abstract class Vehicle implements Llogable {
             if (this.nivellEmisionsEuro == 4 || this.nivellEmisionsEuro == 3) {
                 this.etiquetaAmbiental = "C";
             }
-            if (categoriaElectric == "HEV" || categoriaElectric == "PHEV") {
+            if (categoriaElectric.equals("HEV") || categoriaElectric.equals("PHEV")) {
                 this.etiquetaAmbiental = "ECO";
             }
-            if ((categoriaElectric == "HEV" || categoriaElectric == "PHEV") && autonomiaMinimaKm >= 40) {
+            if ((categoriaElectric.equals("HEV") || categoriaElectric.equals("PHEV")) && autonomiaMinimaKm >= 40) {
                 this.etiquetaAmbiental = "Z";
             }
         }
