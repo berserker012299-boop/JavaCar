@@ -160,13 +160,15 @@ public abstract class Vehicle implements Llogable {
     }
 
     public void showstats() {
+        menu.menu.show("------------------------");
         menu.menu.show("Modelo:");
         menu.menu.show(this.model);
         menu.menu.show("Marca:");
         menu.menu.show(this.marca);
         menu.menu.show("Precio X Dia:");
         menu.menu.show(String.valueOf(this.preuBase));
-
+        menu.menu.show("Etiqueta Ambiental:");
+        menu.menu.show(this.etiquetaAmbiental);
         menu.menu.show("Tipo de motor");
         menu.menu.show(motor.getTipus());
         menu.menu.show("Tipo de potencia");
@@ -182,8 +184,8 @@ public abstract class Vehicle implements Llogable {
             menu.menu.show(rodes.get(i).getMarca());
         }
 
-        menu.menu.show("Etiqueta Ambiental:");
-        menu.menu.show(this.etiquetaAmbiental);
+        
+        menu.menu.show("------------------------");
     }
 
     public double calcularPreu(double dies) {

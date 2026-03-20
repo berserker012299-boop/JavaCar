@@ -31,10 +31,10 @@ public class Controller {
                             menu.show("Introduce el modelo de el vehiculo deseado");
                             String model = menu.getString();
                             menu.show("Introduce el precio base de el vehiculo deseado");
-                            int preuBase = menu.getInteger();
+                            double preuBase = menu.getDouble();
                             menu.show("Introduce el tipo de motor de el vehiculo deseado");
                             String tipusm = menu.getString();
-                            menu.show("Introduce la potencia de motor de el vehiculo deseado");
+                            menu.show("Introduce la potencia en caballos del motor de el vehiculo deseado");
                             int potenciam = menu.getInteger();
                             Motor motor = new Motor(tipusm, potenciam);
                             menu.show("Introduce el numero de ruedas de el vehiculo deseado");
@@ -43,7 +43,7 @@ public class Controller {
                             for (int i = 0; i < numRodes; i++) {
                                 menu.show("Introduce el tipo de rueda " + (i + 1));
                                 String tipusRoda = menu.getString();
-                                menu.show("Introduce el diametro de la rueda " + (i + 1));
+                                menu.show("Introduce el diametro de la rueda (cm)" + (i + 1));
                                 int diametre = menu.getInteger();
                                 Roda roda = new Roda(tipusRoda, diametre);
                                 rodes.add(roda);
@@ -99,18 +99,26 @@ public class Controller {
                             switch (x) {
                                 case 1:
                                     Cotxe cotxe = new Cotxe(matricula, marca, model, preuBase, motor, rodes, combustible, nivellEmisionsEuro, hibrid, electric, autonomiaMinimaKm, endollable, categoriaElectric, numeroPlaces);
+                                    cotxe.calcularEtiqueta();
                                     v.add(cotxe);
+                                    menu.show("Coche añadido a la base de datos");
                                     break;
                                 case 2:
                                     Moto moto = new Moto(matricula, marca, model, preuBase, motor, rodes, combustible, nivellEmisionsEuro, hibrid, electric, autonomiaMinimaKm, endollable, categoriaElectric, numeroPlaces);
+                                    moto.calcularEtiqueta();
                                     v.add(moto);
+                                    menu.show("Moto añadido a la base de datos");
                                     break;
                                 case 3:
                                     Furgoneta furgoneta = new Furgoneta(matricula, marca, model, preuBase, motor, rodes, combustible, nivellEmisionsEuro, hibrid, electric, autonomiaMinimaKm, endollable, categoriaElectric, numeroPlaces);
+                                    furgoneta.calcularEtiqueta();
                                     v.add(furgoneta);
+                                    menu.show("Furgoneta añadido a la base de datos");
                                     break;
                                 default:
+                                    menu.show("Tipo de vehiculo no disponible, porfavor intentalo de nuevo");
                                     break;
+                                    
                             }
                             break;
                         case 2:
@@ -126,6 +134,7 @@ public class Controller {
                             menu.show("3. Etiqueta ambiental");
                             menu.show("4. Tipo");
                             menu.show("5. Numero de plazas");
+                            menu.show("6. Mostrar todos");
                             select = menu.getInteger();
                             switch (select) {
                                 case 1:
@@ -154,8 +163,11 @@ public class Controller {
                                     x = menu.getInteger();
                                     GestorLloguers.mostrarPerPlaces(v, x);
                                     break;
-
+                                case 6:
+                                    GestorLloguers.mostrarPerPreu(v, 999999999);
+                                    break;
                                 default:
+                                    menu.show("Opcio invalida");
                                     break;
                             }
                             break;
@@ -168,22 +180,21 @@ public class Controller {
                 case 2:
                     menu.show("1. Calcular precio de un vehiculo");
                     menu.show("2. Calcular ingresos totales");
-                    menu.getInteger();
                     select = menu.getInteger();
                     switch (select) {
                         case 1:
                             menu.show("Introduce la matricula de el vehiculo deseado");
                             m = menu.getString();
                             menu.show("Introduce la cantidad de dias que sera alquilado");
-                            int d = menu.getInteger();
+                            double d = menu.getDouble();
                             Vehicle l = GestorLloguers.filtrarPerMatricula(v, m);
                             menu.showd(l.calcularPreu(d));
                             break;
                         case 2:
                             menu.show(
                                     "Introduce la cantidad de dias que quieres calcular los beneficios de todos tus coches");
-                            int b = menu.getInteger();
-                            GestorLloguers.calcularIngressosTotals(v, b);
+                            double b = menu.getDouble();
+                            menu.showd(GestorLloguers.calcularIngressosTotals(v, b));
                             break;
 
                         default:

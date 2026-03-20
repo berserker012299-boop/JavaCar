@@ -27,7 +27,7 @@ public class GestorLloguers {
         return ingresos;
     }
 
-    public static double calcularIngressosTotals(ArrayList<Vehicle> v, int x) {
+    public static double calcularIngressosTotals(ArrayList<Vehicle> v, double x) {
         double ingresos = 0;
         for (int i = 0; i < v.size(); i++) {
             double ivehicle = v.get(i).calcularPreu(x);
@@ -104,7 +104,7 @@ public class GestorLloguers {
         Vehicle rturn = new Cotxe();
 
         for (int i = 0; i < v.size(); i++) {
-            if (v.get(i).getMatricula() == x) {
+            if (v.get(i).getMatricula().equals(x)) {
                 v.get(i).showstats();
                 rturn = v.get(i);
             }

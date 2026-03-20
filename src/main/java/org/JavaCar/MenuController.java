@@ -18,14 +18,7 @@ System.out.println(x);
 }
 @Override
 public int getInteger(){
-int a = ns.nextInt();
-if (ns.hasNextInt(a)) {
-    return a;
-}
-else{
-    System.out.println("introduce un valor valido porfavor");
-    return 0;
-}
+return ns.nextInt();
 }
 @Override
 public boolean getBoolean(){
@@ -33,7 +26,8 @@ return ns.nextBoolean();
 }
 @Override
 public String getString(){
-return ns.nextLine();
+String a = ns.next();
+return a;
 }
 @Override
 public double getDouble(){
