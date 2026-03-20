@@ -29,6 +29,7 @@ public class Cotxe extends Vehicle {
         this.endollable = endollable;
         this.categoriaElectric = categoriaElectric;
         this.numeroPlaces = numeroPlaces;
+        this.tipusVehicle = tipusVehicle.cotxe;
         this.calcularEtiqueta();
     }
     public Cotxe(String matricula, String marca, String model, Integer preuBase,Integer nombrePlaces, Integer motor, ArrayList<Roda> rodes

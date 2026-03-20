@@ -45,6 +45,21 @@ public int getTipus(TipusV t){
         return 0;
     }
 }
+public String getTipusS(TipusV t){
+
+    if (t == TipusV.cotxe) {
+        return "Turismo";
+    }
+    if (t == TipusV.moto) {
+        return "Moto";
+    }
+    if (t == TipusV.furgoneta) {
+        return "Furgoneta";
+    }
+    else {
+        return "Desconocido";
+    }
+}
 public void showTypes(){
     System.out.println("Tipos actualmente disponibles");
     System.out.println("1. Turismo");

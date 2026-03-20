@@ -45,7 +45,6 @@ public abstract class Vehicle implements Llogable {
         this.endollable = endollable;
         this.categoriaElectric = categoriaElectric;
         this.numeroPlaces = numeroPlaces;
-        this.calcularEtiqueta();
     }
 
     // tester constructor
@@ -176,19 +175,26 @@ public abstract class Vehicle implements Llogable {
     }
     
     public void showstats() {
+        menu.menu.show("Modelo:");
         menu.menu.show(this.model);
+        menu.menu.show("Modelo:");
         menu.menu.show(this.marca);
+        menu.menu.show("Modelo:");
         menu.menu.showint(this.preuBase);
+        menu.menu.show("Tipo de motor");
         menu.menu.show(motor.getTipus());
+        menu.menu.show("Tipo de potencia");
         menu.menu.showint(motor.getPotencia());
+        menu.menu.show("Ruedas");
         for (int i = 0; i < rodes.size(); i++) {
+            menu.menu.show("Roda ");menu.menu.showint(i+1);
+            menu.menu.show("Diametro");
             menu.menu.showint(rodes.get(i).getDiametre());
+            menu.menu.show("Marca");
             menu.menu.show(rodes.get(i).getMarca());
         }
+        menu.menu.show("Etiqueta Ambiental:");
         menu.menu.show(this.etiquetaAmbiental);
-        if (electric == true) {
-            menu.menu.show(this.model);
-        }
 
     }
 
