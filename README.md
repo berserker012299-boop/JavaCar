@@ -1,121 +1,121 @@
-# 🚗 JavaCar — Sistema de Gestió de Lloguer de Vehicles
+# 🚗 JavaCar — Sistema de Gestión de Alquiler de Vehículos
 
-Un sistema de gestió de lloguer de vehicles implementat completament en **Java** com a projecte de Programació Orientada a Objectes (POO).
-
----
-
-## 📦 Contingut del Projecte
-
-El projecte conté la implementació completa del sistema JavaCar en Java, incloent:
-
-- Jerarquia de classes de vehicles: `Cotxe`, `Moto` i `Furgoneta` amb herència i polimorfisme
-- Interfície `Llogable` per garantir el càlcul del preu de lloguer en tots els vehicles
-- Classe abstracta `Vehicle` com a base comuna per a tots els vehicles
-- Classes auxiliars `Motor` i `Roda` per representar els components del vehicle
-- Classe estàtica `GestorLloguers` per gestionar operacions sobre col·leccions de vehicles
-- Càlcul automàtic de l'etiqueta mediambiental de la DGT per a cada vehicle
-- Testos unitaris i validació contínua amb GitHub Actions (CI/CD)
+Un sistema de gestión de alquiler de vehículos implementado completamente en **Java** como proyecto de Programación Orientada a Objetos (POO).
 
 ---
 
-## ⚙️ Funcionalitats Principals
+## 📦 Contenido del Proyecto
 
-- **Gestió de vehicles**: Registre de cotxes, motos i furgonetes amb les seves característiques específiques
-- **Càlcul de preus personalitzat**: Cada tipus de vehicle aplica la seva pròpia lògica de preu (ex: moto amb cilindrada > 500 cc suma 5 €/dia; furgoneta amb càrrega > 1000 kg suma 10 €/dia)
-- **Càlcul d'ingressos totals**: Obté el total de guanys de tots els vehicles per un nombre determinat de dies
-- **Filtratge per preu**: Selecciona els vehicles que no superen un preu màxim per dia
-- **Etiqueta ambiental DGT**: Assigna i recalcula automàticament el distintiu ambiental de cada vehicle segons la normativa vigent
-- **Validació automàtica**: Cada `push` a `main` executa els testos unitaris via GitHub Actions
+El proyecto contiene la implementación completa del sistema JavaCar en Java, incluyendo:
+
+- Jerarquía de clases de vehículos: `Coche`, `Moto` y `Furgoneta` con herencia y polimorfismo
+- Interfaz `Alquilable` para garantizar el cálculo del precio de alquiler en todos los vehículos
+- Clase abstracta `Vehiculo` como base común para todos los vehículos
+- Clases auxiliares `Motor` y `Rueda` para representar los componentes del vehículo
+- Clase estática `GestorAlquileres` para gestionar operaciones sobre colecciones de vehículos
+- Cálculo automático de la etiqueta medioambiental de la DGT para cada vehículo
+- Tests unitarios y validación continua con GitHub Actions (CI/CD)
 
 ---
 
-## 🛠️ Stack Tecnològic
+## ⚙️ Funcionalidades Principales
 
-| Tecnologia / Concepte | Ús |
+- **Gestión de vehículos**: Registro de coches, motos y furgonetas con sus características específicas
+- **Cálculo de precios personalizado**: Cada tipo de vehículo aplica su propia lógica de precio (ej: moto con cilindrada > 500 cc suma 5 €/día; furgoneta con carga > 1000 kg suma 10 €/día)
+- **Cálculo de ingresos totales**: Obtiene el total de ganancias de todos los vehículos por un número determinado de días
+- **Filtrado por precio**: Selecciona los vehículos que no superan un precio máximo por día
+- **Etiqueta ambiental DGT**: Asigna y recalcula automáticamente el distintivo ambiental de cada vehículo según la normativa vigente
+- **Validación automática**: Cada `push` a `main` ejecuta los tests unitarios vía GitHub Actions
+
+---
+
+## 🛠️ Stack Tecnológico
+
+| Tecnología / Concepto | Uso |
 |---|---|
-| Java | Llenguatge principal del projecte |
-| POO (classes i herència) | `Vehicle`, `Cotxe`, `Moto`, `Furgoneta` hereten i especialitzen comportament |
-| Interfícies | `Llogable` garanteix `calcularPreu(dies)` en tots els vehicles |
-| Classes abstractes | `Vehicle` defineix l'estructura base sense poder instanciar-se |
-| Arrays (`Roda[]`) | Emmagatzematge de les rodes de cada vehicle |
-| Mètodes estàtics | `GestorLloguers` opera sobre llistes sense necessitat d'instàncies |
-| JUnit | Testos unitaris per validar el comportament de cada classe |
-| GitHub Actions | Pipeline de CI/CD que executa els testos automàticament |
+| Java | Lenguaje principal del proyecto |
+| POO (clases y herencia) | `Vehiculo`, `Coche`, `Moto`, `Furgoneta` heredan y especializan comportamiento |
+| Interfaces | `Alquilable` garantiza `calcularPrecio(dias)` en todos los vehículos |
+| Clases abstractas | `Vehiculo` define la estructura base sin poder instanciarse |
+| Arrays (`Rueda[]`) | Almacenamiento de las ruedas de cada vehículo |
+| Métodos estáticos | `GestorAlquileres` opera sobre listas sin necesidad de instancias |
+| JUnit | Tests unitarios para validar el comportamiento de cada clase |
+| GitHub Actions | Pipeline de CI/CD que ejecuta los tests automáticamente |
 
 ---
 
-## 🚘 Tipus de Vehicles
+## 🚘 Tipos de Vehículos
 
-### `Cotxe`
-Vehicle estàndard amb nombre de places com a atribut extra. El preu de lloguer es calcula directament a partir del `preuBase` per dia.
+### `Coche`
+Vehículo estándar con número de plazas como atributo extra. El precio de alquiler se calcula directamente a partir del `precioBase` por día.
 
 ### `Moto`
-Vehicle de dos rodes amb cilindrada (en cc) com a atribut extra. Si la cilindrada supera els **500 cc**, s'afegeixen **5 €** al preu base diari.
+Vehículo de dos ruedas con cilindrada (en cc) como atributo extra. Si la cilindrada supera los **500 cc**, se añaden **5 €** al precio base diario.
 
 ### `Furgoneta`
-Vehicle de càrrega amb capacitat de càrrega (en kg) com a atribut extra. Si la capacitat supera els **1000 kg**, s'afegeixen **10 €** al preu base diari.
+Vehículo de carga con capacidad de carga (en kg) como atributo extra. Si la capacidad supera los **1000 kg**, se añaden **10 €** al precio base diario.
 
 ---
 
-## 🌱 Distintiu Ambiental DGT
+## 🌱 Distintivo Ambiental DGT
 
-Tots els vehicles compten amb una etiqueta mediambiental assignada automàticament al constructor, seguint la normativa oficial de la DGT. L'etiqueta es recalcula si les característiques del vehicle canvien. Les categories possibles són: **Zero**, **ECO**, **C** i **B**.
+Todos los vehículos cuentan con una etiqueta medioambiental asignada automáticamente en el constructor, siguiendo la normativa oficial de la DGT. La etiqueta se recalcula si las características del vehículo cambian. Las categorías posibles son: **Zero**, **ECO**, **C** y **B**.
 
-Consulta el criteri oficial aquí:
-🔗 [Distintiu Ambiental de la DGT – Ajuntament de Barcelona](https://ajuntament.barcelona.cat/qualitataire/ca/zona-de-baixes-emissions/el-distintiu-ambiental-de-la-dgt)
+Consulta el criterio oficial aquí:
+🔗 [Distintivo Ambiental de la DGT – Ayuntamiento de Barcelona](https://ajuntament.barcelona.cat/qualitataire/ca/zona-de-baixes-emissions/el-distintiu-ambiental-de-la-dgt)
 
 ---
 
-## 🏗️ Arquitectura del Projecte
+## 🏗️ Arquitectura del Proyecto
 
 ```
 src/
-├── Llogable.java            ← Interfície amb calcularPreu(dies)
-├── Vehicle.java             ← Classe abstracta base
-├── Cotxe.java               ← Vehicle amb nombrePlaces
-├── Moto.java                ← Vehicle amb cilindrada
-├── Furgoneta.java           ← Vehicle amb capacitatCarga
-├── Motor.java               ← Component: tipus i potència
-├── Roda.java                ← Component: marca i diàmetre
-└── GestorLloguers.java      ← Operacions estàtiques sobre llistes
+├── Alquilable.java          ← Interfaz con calcularPrecio(dias)
+├── Vehiculo.java            ← Clase abstracta base
+├── Coche.java               ← Vehículo con numeroPlazas
+├── Moto.java                ← Vehículo con cilindrada
+├── Furgoneta.java           ← Vehículo con capacidadCarga
+├── Motor.java               ← Componente: tipo y potencia
+├── Rueda.java               ← Componente: marca y diámetro
+└── GestorAlquileres.java    ← Operaciones estáticas sobre listas
 ```
 
 ---
 
-## 🚀 Com Executar
+## 🚀 Cómo Ejecutar
 
 ```bash
 # Compilar
 javac src/*.java
 
-# Executar
+# Ejecutar
 java Main
 
-# Executar testos
+# Ejecutar tests
 mvn test
 ```
 
 ---
 
-## 📐 Documentació UML
+## 📐 Documentación UML
 
-El projecte inclou documentació tècnica completa:
+El proyecto incluye documentación técnica completa:
 
-- **Diagrama de classes** — jerarquia de vehicles, interfícies i relacions
-- **Diagrama de casos d'ús** — mínim 3 casos directes + 3 d'indirectes
-- **Taula de requisits funcionals** — sobre un mínim de 3 casos d'ús
-- **Diagrames d'activitat** — sobre un mínim de 3 casos d'ús
+- **Diagrama de clases** — jerarquía de vehículos, interfaces y relaciones
+- **Diagrama de casos de uso** — mínimo 3 casos directos + 3 indirectos
+- **Tabla de requisitos funcionales** — sobre un mínimo de 3 casos de uso
+- **Diagramas de actividad** — sobre un mínimo de 3 casos de uso
 
 ---
 
-## ✅ Testos i CI/CD
+## ✅ Tests y CI/CD
 
-El projecte inclou **testos unitaris** per a cada classe i funcionalitat. La validació és automàtica: cada `push` a la branca `main` executa el pipeline de **GitHub Actions**, garantint que el codi sempre funciona correctament.
+El proyecto incluye **tests unitarios** para cada clase y funcionalidad. La validación es automática: cada `push` a la rama `main` ejecuta el pipeline de **GitHub Actions**, garantizando que el código siempre funciona correctamente.
 
 ---
 
 ## 👤 Autor
 
-Desenvolupat com a projecte de pràctica de Programació Orientada a Objectes en Java.
+Desarrollado como proyecto de práctica de Programación Orientada a Objetos en Java.
 
-> Pràctica PR02 — Mòduls: 0485-Programació · 0487-Entorns · 1708-Sostenibilitat
+> Práctica PR02 — Módulos: 0485-Programación · 0487-Entornos · 1708-Sostenibilidad
